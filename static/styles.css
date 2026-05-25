@@ -1,9 +1,55 @@
 /* Custom Utilities not covered by Tailwind */
 
+:root {
+    --glass-bg: #ffffff;
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    --glass-hover-bg: #f8fafc;
+    --glass-hover-border: rgba(0, 0, 0, 0.12);
+    --glass-hover-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.1);
+
+    --input-bg: #ffffff;
+    --input-border: rgba(0, 0, 0, 0.15);
+    --input-color: #0f172a;
+    --input-focus-border: #4f46e5;
+    --input-focus-shadow: 0 0 0 1px #4f46e5, 0 0 15px rgba(79, 70, 229, 0.15);
+
+    --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+    --scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+    
+    --grid-pattern-color: rgba(0,0,0,0.03);
+    
+    --text-gradient-start: #0f172a; /* Slate 900 for high contrast in light mode */
+    --text-gradient-end: #334155; /* Slate 700 */
+}
+
+.dark {
+    --glass-bg: rgba(15, 23, 42, 0.6); /* Slate 900 */
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.3);
+    --glass-hover-bg: rgba(30, 41, 59, 0.8); /* Slate 800 */
+    --glass-hover-border: rgba(255, 255, 255, 0.12);
+    --glass-hover-shadow: 0 10px 40px -5px rgba(0, 0, 0, 0.5);
+
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-color: #f8fafc;
+    --input-focus-border: #6366f1;
+    --input-focus-shadow: 0 0 0 1px #6366f1, 0 0 20px rgba(99, 102, 241, 0.25);
+
+    --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+    
+    --grid-pattern-color: rgba(255,255,255,0.03);
+    
+    --text-gradient-start: #ffffff;
+    --text-gradient-end: #94a3b8;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -11,12 +57,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--scrollbar-thumb);
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--scrollbar-thumb-hover);
 }
 
 /* Base resets */
@@ -25,50 +71,50 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Glassmorphism Card Utilities */
+/* Premium Card Utilities (Replaces old heavy glass) */
 .glass-panel {
-    background: rgba(30, 30, 30, 0.4);
+    background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
 }
 
 .glass-card {
-    background: rgba(30, 30, 30, 0.6);
+    background: var(--glass-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
-    background: rgba(40, 40, 40, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--glass-hover-bg);
+    border: 1px solid var(--glass-hover-border);
     transform: translateY(-2px);
-    box-shadow: 0 10px 40px -5px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--glass-hover-shadow);
 }
 
 /* Glowing Border Input */
 .glow-input {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-    color: white;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-color);
+    transition: all 0.2s ease;
 }
 
 .glow-input:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 1px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.2);
-    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--input-focus-border);
+    box-shadow: var(--input-focus-shadow);
+    background: transparent;
 }
 
 /* Background Grid Pattern */
 .bg-grid-pattern {
-    background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-image: linear-gradient(to right, var(--grid-pattern-color) 1px, transparent 1px),
+                      linear-gradient(to bottom, var(--grid-pattern-color) 1px, transparent 1px);
     background-size: 40px 40px;
     mask-image: radial-gradient(circle at center, black, transparent 80%);
     -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
@@ -79,7 +125,7 @@ body {
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-image: linear-gradient(to right, #ffffff, #a1a1aa);
+    background-image: linear-gradient(to right, var(--text-gradient-start), var(--text-gradient-end));
 }
 
 /* Status Badges */
@@ -93,7 +139,7 @@ body {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     background: currentColor;
-    opacity: 0.15;
+    opacity: 0.12;
     z-index: 0;
 }
 
@@ -104,5 +150,5 @@ body {
 
 /* Command Palette feel */
 .command-palette-feel {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1px var(--glass-border), 0 20px 40px rgba(0, 0, 0, 0.2);
 }

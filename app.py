@@ -9,7 +9,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 # ==========================================
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'change-this-secret-key')
-db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'team_task_manager.db')
+db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'workify.db')
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
     'DATABASE_URL', f'sqlite:///{db_path}'
 )
@@ -77,6 +77,10 @@ class Task(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     completed_at = db.Column(db.DateTime, nullable=True)
     assignees = db.relationship('TaskAssignee', backref='task', lazy=True, cascade='all, delete')
+
+db_dir = os.path.dirname(db_path)
+if not os.path.exists(db_dir):
+    os.makedirs(db_dir)
 
 with app.app_context():
     db.create_all()
